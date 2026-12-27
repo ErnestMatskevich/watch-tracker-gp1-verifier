@@ -1,0 +1,18 @@
+name: Offline GP1 verifier
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: openssl version
+      - run: python -m pip install '.[test]'
+      - run: python -m pytest -q
+      - run: python -m watch_tracker_gp1.rules rules/2027-new-year-1.0.json
